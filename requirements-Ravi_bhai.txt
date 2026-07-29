@@ -1,0 +1,15 @@
+tensorflow>=2.13
+opencv-python>=4.8
+mediapipe>=0.10
+streamlit>=1.28
+streamlit-webrtc>=0.47
+jiwer>=3.0
+imageio>=2.31
+numpy>=1.24
+datasets>=2.14
+matplotlib>=3.7
+gTTS>=2.5
+pyctcdecode>=0.5.0
+# Optional: enables word-level rescoring when models/grid_lm.arpa or .bin is supplied.
+kenlm>=0.2.0
+pathlib2; python_version<"3.4"

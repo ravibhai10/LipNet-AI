@@ -1,0 +1,72 @@
+[
+  {
+    "Label": "clear",
+    "Dataset samples": 14,
+    "Validation samples": 3,
+    "Validation accuracy (%)": 100.0,
+    "Average confidence (%)": 93.8
+  },
+  {
+    "Label": "hello",
+    "Dataset samples": 128,
+    "Validation samples": 20,
+    "Validation accuracy (%)": 100.0,
+    "Average confidence (%)": 96.8
+  },
+  {
+    "Label": "help",
+    "Dataset samples": 13,
+    "Validation samples": 5,
+    "Validation accuracy (%)": 100.0,
+    "Average confidence (%)": 94.8
+  },
+  {
+    "Label": "hi",
+    "Dataset samples": 16,
+    "Validation samples": 1,
+    "Validation accuracy (%)": 100.0,
+    "Average confidence (%)": 99.4
+  },
+  {
+    "Label": "lip",
+    "Dataset samples": 30,
+    "Validation samples": 7,
+    "Validation accuracy (%)": 100.0,
+    "Average confidence (%)": 99.5
+  },
+  {
+    "Label": "no",
+    "Dataset samples": 52,
+    "Validation samples": 7,
+    "Validation accuracy (%)": 100.0,
+    "Average confidence (%)": 80.7
+  },
+  {
+    "Label": "please",
+    "Dataset samples": 6,
+    "Validation samples": 1,
+    "Validation accuracy (%)": 100.0,
+    "Average confidence (%)": 71.1
+  },
+  {
+    "Label": "stop",
+    "Dataset samples": 35,
+    "Validation samples": 7,
+    "Validation accuracy (%)": 100.0,
+    "Average confidence (%)": 99.6
+  },
+  {
+    "Label": "thanks",
+    "Dataset samples": 31,
+    "Validation samples": 10,
+    "Validation accuracy (%)": 100.0,
+    "Average confidence (%)": 98.2
+  },
+  {
+    "Label": "yes",
+    "Dataset samples": 71,
+    "Validation samples": 19,
+    "Validation accuracy (%)": 100.0,
+    "Average confidence (%)": 99.4
+  }
+]
