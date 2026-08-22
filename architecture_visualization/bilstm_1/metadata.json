@@ -1,0 +1,19 @@
+{
+  "layer_name": "Bidirectional LSTM 1",
+  "stage_folder": "bilstm_1",
+  "input_shape": [
+    75,
+    6375
+  ],
+  "output_shape": [
+    75,
+    256
+  ],
+  "batch_dimension_included": false,
+  "num_parameters": 6660096,
+  "purpose": "Model the temporal evolution of mouth shapes over 75 frames in both directions (forward + backward), producing 256 hidden units per frame.",
+  "change_from_previous_layer": "Visual vectors are replaced by a 256-unit bidirectional hidden-state sequence summarising mouth-motion context.",
+  "importance_in_lip_reading": "The core of LipNet: bidirectional reading of mouth movement is what lets the model exploit both past and future frames.",
+  "source": "Real recorded sample (dataset/hello/word_20260803_222741_905665)",
+  "normalization": "z-score (mean 0, std 1) — same as app inference"
+}

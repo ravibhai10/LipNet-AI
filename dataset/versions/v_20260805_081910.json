@@ -1,0 +1,19 @@
+{
+  "version_id": "v_20260805_081910",
+  "created_at": "2026-08-05T08:19:10",
+  "reason": "review_commit",
+  "notes": "['yes']: approved 9, rejected 1",
+  "dataset_root": "C:\\Users\\ravik\\OneDrive\\Desktop\\LipNet-main - Copy\\LipNet-main\\dataset",
+  "total_samples": 309,
+  "total_classes": 4,
+  "balance_ratio": 0.075,
+  "per_class": {
+    "hello": 117,
+    "hi": 63,
+    "no": 120,
+    "yes": 9
+  },
+  "manifest_sha256": "26fdc59bd5ac6605367a25b6dcb3810250efca5cdecccb6f966c5d71a75141b5",
+  "rejected_counts": {},
+  "split_counts": {}
+}

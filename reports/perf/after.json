@@ -1,0 +1,25 @@
+{
+  "mode": "after",
+  "wall_s": 8.103,
+  "peak_rss_mb": 420.5,
+  "frames": 1500,
+  "candidates": 96,
+  "rejected": 521,
+  "fps": 185.12,
+  "timings": {
+    "resolve": 0.0,
+    "audio": 0.054,
+    "decode": 0.243,
+    "face": 6.849,
+    "crop": 0.031,
+    "speech": 0.221,
+    "quality": 0.406,
+    "total": 7.19
+  },
+  "input": "videos/bench_audio.mp4 (60s, 40% speech)",
+  "threads": {
+    "reader": "decode+face+crop",
+    "processor": "speech+quality+topk",
+    "writer": "async disk"
+  }
+}

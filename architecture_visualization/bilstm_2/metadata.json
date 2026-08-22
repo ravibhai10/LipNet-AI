@@ -1,0 +1,19 @@
+{
+  "layer_name": "Bidirectional LSTM 2",
+  "stage_folder": "bilstm_2",
+  "input_shape": [
+    75,
+    256
+  ],
+  "output_shape": [
+    75,
+    256
+  ],
+  "batch_dimension_included": false,
+  "num_parameters": 394240,
+  "purpose": "Second bidirectional LSTM — captures word-level dynamics, co-articulation and longer-range lip-movement context.",
+  "change_from_previous_layer": "A second bidirectional LSTM re-models the 256-unit hidden states, yielding a higher-level temporal representation.",
+  "importance_in_lip_reading": "Stacking a second BiLSTM lets the network reason about whole words and co-articulation, directly improving CTC decoding.",
+  "source": "Real recorded sample (dataset/hello/word_20260803_222741_905665)",
+  "normalization": "z-score (mean 0, std 1) — same as app inference"
+}

@@ -1,0 +1,13 @@
+Layer Name: Input
+Input Shape: (75, 46, 140, 1)
+Output Shape: (75, 46, 140, 1)
+Number of Parameters: 0
+
+Purpose of the Layer:
+  Raw input video: 75 grayscale mouth-crop frames (z-score normalized).
+
+What changed compared to the previous layer:
+  — (first layer).
+
+Why this layer is important in Lip Reading:
+  Lip reading starts from raw mouth-crop video; the fixed 75-frame length matches the GRID dataset protocol.

@@ -1,0 +1,23 @@
+{
+  "layer_name": "MaxPool3D Block 3",
+  "stage_folder": "maxpool3d_block_3",
+  "input_shape": [
+    75,
+    11,
+    35,
+    75
+  ],
+  "output_shape": [
+    75,
+    5,
+    17,
+    75
+  ],
+  "batch_dimension_included": false,
+  "num_parameters": 0,
+  "purpose": "Final spatial downsampling before the temporal sequence model.",
+  "change_from_previous_layer": "Spatial map shrinks to 5×17; each timestep now holds a compact 75-channel visual summary.",
+  "importance_in_lip_reading": "Leaves a compact spatial summary that the flatten layer can feed efficiently into the LSTM.",
+  "source": "Real recorded sample (dataset/hello/word_20260803_222741_905665)",
+  "normalization": "z-score (mean 0, std 1) — same as app inference"
+}

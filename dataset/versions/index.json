@@ -1,0 +1,23 @@
+[
+  {
+    "version_id": "v_20260803_223811",
+    "created_at": "2026-08-03T22:38:11",
+    "reason": "review_commit",
+    "total_samples": 191,
+    "total_classes": 3
+  },
+  {
+    "version_id": "v_20260805_081910",
+    "created_at": "2026-08-05T08:19:10",
+    "reason": "review_commit",
+    "total_samples": 309,
+    "total_classes": 4
+  },
+  {
+    "version_id": "v_20260806_125105",
+    "created_at": "2026-08-06T12:51:06",
+    "reason": "training",
+    "total_samples": 30569,
+    "total_classes": 689
+  }
+]

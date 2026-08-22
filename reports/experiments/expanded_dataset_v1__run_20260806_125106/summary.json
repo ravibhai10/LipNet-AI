@@ -1,0 +1,13 @@
+{
+  "leg": "expanded_dataset_v1",
+  "run_id": "run_20260806_131200",
+  "dataset_version_id": "v_20260806_125105",
+  "num_classes": 17,
+  "samples": 30569,
+  "train_samples": 21215,
+  "val_samples": 4806,
+  "test_samples": 4548,
+  "model_file": "C:\\Users\\ravik\\OneDrive\\Desktop\\LipNet-main - Copy\\LipNet-main\\models\\mouth_label_classifier.keras",
+  "augmentation_preview": "C:\\Users\\ravik\\OneDrive\\Desktop\\LipNet-main - Copy\\LipNet-main\\reports\\experiments\\expanded_dataset_v1__run_20260806_125106\\augmentation_preview.png",
+  "duration_seconds": 1248.39
+}

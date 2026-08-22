@@ -1,0 +1,21 @@
+{
+  "layer_name": "TimeDistributed Flatten",
+  "stage_folder": "timedist_flatten",
+  "input_shape": [
+    75,
+    5,
+    17,
+    75
+  ],
+  "output_shape": [
+    75,
+    6375
+  ],
+  "batch_dimension_included": false,
+  "num_parameters": 0,
+  "purpose": "Flatten each timestep's spatial feature map (5×17×75) into a 6 375-dimensional visual vector per frame.",
+  "change_from_previous_layer": "Spatial map (5×17×75) is flattened per timestep into a single 6 375-length vector.",
+  "importance_in_lip_reading": "Bridges visual (CNN) and temporal (LSTM) modelling — the point where per-frame images become per-frame vectors.",
+  "source": "Real recorded sample (dataset/hello/word_20260803_222741_905665)",
+  "normalization": "z-score (mean 0, std 1) — same as app inference"
+}

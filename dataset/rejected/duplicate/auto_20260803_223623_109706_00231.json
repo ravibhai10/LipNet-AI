@@ -1,0 +1,30 @@
+{
+  "label": "data",
+  "reason": "duplicate",
+  "detail": "Near-duplicate of an earlier accepted crop.",
+  "metrics": {
+    "brightness": 136.6974,
+    "blur": 26.9146,
+    "contrast": 21.427,
+    "tenengrad": 1956.0435,
+    "saturated_fraction": 0.0,
+    "pose_yaw": -16.2852,
+    "pose_roll": 1.405,
+    "occlusion": 0.0,
+    "mouth_h": 41.0,
+    "face_detected": 1.0,
+    "motion_diff": 5.3697
+  },
+  "overall_score": 68.4,
+  "components": {
+    "blur": 16.1,
+    "brightness": 90.3,
+    "pose": 90.6,
+    "speech": 40.5,
+    "mouth_size": 82.0,
+    "occlusion": 100.0,
+    "motion": 86.6,
+    "face": 100.0
+  },
+  "saved_at": "2026-08-03T22:36:23"
+}

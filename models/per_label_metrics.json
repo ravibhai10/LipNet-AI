@@ -1,72 +1,172 @@
 [
   {
-    "Label": "clear",
-    "Dataset samples": 14,
-    "Validation samples": 3,
+    "Label": "a",
+    "Dataset samples": 1982,
+    "Validation samples": 350,
+    "Validation accuracy (%)": 99.1,
+    "Average confidence (%)": 88.4,
+    "Precision": 1.0,
+    "Recall": 0.9914,
+    "F1 Score": 0.9957
+  },
+  {
+    "Label": "bye",
+    "Dataset samples": 1945,
+    "Validation samples": 343,
     "Validation accuracy (%)": 100.0,
-    "Average confidence (%)": 93.8
+    "Average confidence (%)": 88.4,
+    "Precision": 1.0,
+    "Recall": 1.0,
+    "F1 Score": 1.0
+  },
+  {
+    "Label": "can",
+    "Dataset samples": 1907,
+    "Validation samples": 337,
+    "Validation accuracy (%)": 100.0,
+    "Average confidence (%)": 89.6,
+    "Precision": 0.9912,
+    "Recall": 1.0,
+    "F1 Score": 0.9956
+  },
+  {
+    "Label": "cat",
+    "Dataset samples": 1870,
+    "Validation samples": 330,
+    "Validation accuracy (%)": 99.7,
+    "Average confidence (%)": 87.7,
+    "Precision": 0.997,
+    "Recall": 0.997,
+    "F1 Score": 0.997
+  },
+  {
+    "Label": "demo",
+    "Dataset samples": 1945,
+    "Validation samples": 343,
+    "Validation accuracy (%)": 100.0,
+    "Average confidence (%)": 88.6,
+    "Precision": 1.0,
+    "Recall": 1.0,
+    "F1 Score": 1.0
+  },
+  {
+    "Label": "dog",
+    "Dataset samples": 1870,
+    "Validation samples": 330,
+    "Validation accuracy (%)": 99.1,
+    "Average confidence (%)": 89.5,
+    "Precision": 1.0,
+    "Recall": 0.9909,
+    "F1 Score": 0.9954
   },
   {
     "Label": "hello",
-    "Dataset samples": 128,
-    "Validation samples": 20,
-    "Validation accuracy (%)": 100.0,
-    "Average confidence (%)": 96.8
+    "Dataset samples": 1932,
+    "Validation samples": 341,
+    "Validation accuracy (%)": 79.8,
+    "Average confidence (%)": 86.3,
+    "Precision": 0.9714,
+    "Recall": 0.7977,
+    "F1 Score": 0.876
   },
   {
-    "Label": "help",
-    "Dataset samples": 13,
-    "Validation samples": 5,
+    "Label": "here",
+    "Dataset samples": 2281,
+    "Validation samples": 403,
     "Validation accuracy (%)": 100.0,
-    "Average confidence (%)": 94.8
+    "Average confidence (%)": 89.8,
+    "Precision": 1.0,
+    "Recall": 1.0,
+    "F1 Score": 1.0
   },
   {
     "Label": "hi",
-    "Dataset samples": 16,
-    "Validation samples": 1,
+    "Dataset samples": 63,
+    "Validation samples": 27,
     "Validation accuracy (%)": 100.0,
-    "Average confidence (%)": 99.4
+    "Average confidence (%)": 89.6,
+    "Precision": 0.0813,
+    "Recall": 1.0,
+    "F1 Score": 0.1504
   },
   {
-    "Label": "lip",
-    "Dataset samples": 30,
-    "Validation samples": 7,
+    "Label": "is",
+    "Dataset samples": 2020,
+    "Validation samples": 356,
     "Validation accuracy (%)": 100.0,
-    "Average confidence (%)": 99.5
+    "Average confidence (%)": 88.9,
+    "Precision": 1.0,
+    "Recall": 1.0,
+    "F1 Score": 1.0
+  },
+  {
+    "Label": "lips",
+    "Dataset samples": 1982,
+    "Validation samples": 350,
+    "Validation accuracy (%)": 100.0,
+    "Average confidence (%)": 90.5,
+    "Precision": 1.0,
+    "Recall": 1.0,
+    "F1 Score": 1.0
+  },
+  {
+    "Label": "my",
+    "Dataset samples": 1982,
+    "Validation samples": 350,
+    "Validation accuracy (%)": 99.7,
+    "Average confidence (%)": 89.0,
+    "Precision": 1.0,
+    "Recall": 0.9971,
+    "F1 Score": 0.9986
   },
   {
     "Label": "no",
-    "Dataset samples": 52,
-    "Validation samples": 7,
-    "Validation accuracy (%)": 100.0,
-    "Average confidence (%)": 80.7
+    "Dataset samples": 120,
+    "Validation samples": 120,
+    "Validation accuracy (%)": 0.0,
+    "Average confidence (%)": 0.0,
+    "Precision": 0.0,
+    "Recall": 0.0,
+    "F1 Score": 0.0
   },
   {
-    "Label": "please",
-    "Dataset samples": 6,
-    "Validation samples": 1,
+    "Label": "read",
+    "Dataset samples": 2020,
+    "Validation samples": 356,
     "Validation accuracy (%)": 100.0,
-    "Average confidence (%)": 71.1
+    "Average confidence (%)": 88.3,
+    "Precision": 1.0,
+    "Recall": 1.0,
+    "F1 Score": 1.0
   },
   {
-    "Label": "stop",
-    "Dataset samples": 35,
-    "Validation samples": 7,
+    "Label": "test",
+    "Dataset samples": 75,
+    "Validation samples": 13,
     "Validation accuracy (%)": 100.0,
-    "Average confidence (%)": 99.6
-  },
-  {
-    "Label": "thanks",
-    "Dataset samples": 31,
-    "Validation samples": 10,
-    "Validation accuracy (%)": 100.0,
-    "Average confidence (%)": 98.2
+    "Average confidence (%)": 90.4,
+    "Precision": 1.0,
+    "Recall": 1.0,
+    "F1 Score": 1.0
   },
   {
     "Label": "yes",
-    "Dataset samples": 71,
-    "Validation samples": 19,
+    "Dataset samples": 120,
+    "Validation samples": 120,
+    "Validation accuracy (%)": 0.0,
+    "Average confidence (%)": 0.0,
+    "Precision": 0.0,
+    "Recall": 0.0,
+    "F1 Score": 0.0
+  },
+  {
+    "Label": "you",
+    "Dataset samples": 1907,
+    "Validation samples": 337,
     "Validation accuracy (%)": 100.0,
-    "Average confidence (%)": 99.4
+    "Average confidence (%)": 90.3,
+    "Precision": 1.0,
+    "Recall": 1.0,
+    "F1 Score": 1.0
   }
 ]

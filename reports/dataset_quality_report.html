@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LipNet Dataset Quality Report</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+:root {
+    --bg: #06060a; --card: rgba(255,255,255,0.025); --border: rgba(255,255,255,0.07);
+    --text: #f4f4f7; --text2: #8585a0; --text3: #4a4a64;
+    --green: #22C55E; --red: #EF4444; --blue: #3B82F6; --amber: #F59E0B; --purple: #A855F7;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    background: var(--bg); color: var(--text); font-family: 'Inter', -apple-system, sans-serif;
+    line-height: 1.6; padding: 40px; max-width: 1100px; margin: 0 auto;
+}
+h1 { font-size: 2rem; font-weight: 800; margin-bottom: 4px;
+     background: linear-gradient(135deg, #f4f4f7, #E11D48); -webkit-background-clip: text;
+     -webkit-text-fill-color: transparent; }
+h2 { font-size: 1.3rem; font-weight: 700; margin: 36px 0 16px; color: var(--text); }
+h3 { font-size: 1.05rem; font-weight: 600; margin: 24px 0 10px; color: var(--text2); }
+.subtitle { color: var(--text2); font-size: 0.95rem; margin-bottom: 32px; }
+.kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 24px 0; }
+.kpi {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 20px; text-align: center;
+}
+.kpi-value { font-size: 2rem; font-weight: 800; font-family: 'JetBrains Mono', monospace; }
+.kpi-label { font-size: 0.8rem; color: var(--text2); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+.card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 24px; margin: 16px 0;
+}
+.alert { padding: 16px 20px; border-radius: 10px; margin: 16px 0; font-weight: 500; }
+.alert-danger { background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.2); color: #fca5a5; }
+.alert-warning { background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.2); color: #fcd34d; }
+.alert-success { background: rgba(34,197,94,0.08); border: 1px solid rgba(34,197,94,0.2); color: #86efac; }
+table { width: 100%; border-collapse: collapse; }
+th { padding: 10px 16px; text-align: left; font-size: 0.75rem; color: var(--text3);
+      text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 2px solid var(--border); }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.tag { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; }
+.tag-green { background: rgba(34,197,94,0.15); color: #22C55E; }
+.tag-red { background: rgba(239,68,68,0.15); color: #EF4444; }
+.tag-amber { background: rgba(245,158,11,0.15); color: #F59E0B; }
+.tag-blue { background: rgba(59,130,246,0.15); color: #3B82F6; }
+.footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border);
+           color: var(--text3); font-size: 0.8rem; text-align: center; }
+.rec { padding: 12px 16px; margin: 8px 0; border-left: 3px solid var(--blue);
+        background: rgba(59,130,246,0.04); border-radius: 0 8px 8px 0; font-size: 0.9rem; }
+.rec strong { color: var(--blue); }
+</style>
+</head>
+<body>
+
+<h1>📊 Dataset Quality Report</h1>
+<p class="subtitle">LipNet-AI mouth-crop collection pipeline — automated audit · Generated 2026-08-01 21:47:13</p>
+
+<!-- ── KPI Row ── -->
+<div class="kpi-row">
+    <div class="kpi">
+        <div class="kpi-value" style="color:var(--text)">449</div>
+        <div class="kpi-label">Total Samples</div>
+    </div>
+    <div class="kpi">
+        <div class="kpi-value" style="color:var(--green)">373</div>
+        <div class="kpi-label">Accepted</div>
+    </div>
+    <div class="kpi">
+        <div class="kpi-value" style="color:var(--red)">76</div>
+        <div class="kpi-label">Rejected</div>
+    </div>
+    <div class="kpi">
+        <div class="kpi-value" style="color:var(--green)">83.1%</div>
+        <div class="kpi-label">Accept Rate</div>
+    </div>
+</div>
+
+<div class="grid-3">
+    <div class="kpi" style="padding:16px">
+        <div class="kpi-value" style="font-size:1.6rem;color:var(--blue)">9</div>
+        <div class="kpi-label">Active Classes</div>
+    </div>
+    <div class="kpi" style="padding:16px">
+        <div class="kpi-value" style="font-size:1.6rem;color:var(--amber)">4%</div>
+        <div class="kpi-label">Balance Ratio</div>
+    </div>
+    <div class="kpi" style="padding:16px">
+        <div class="kpi-value" style="font-size:1.6rem;color:var(--text)">106</div>
+        <div class="kpi-label">Mean Brightness (target: 128)</div>
+    </div>
+</div>
+
+<!-- ── Balance Warning ── -->
+<h2>1. Class Balance Analysis</h2>
+<div class="card">
+    <div class="grid-2">
+        <div>
+            <h3>Samples per Class</h3>
+            <svg width="500" height="352" xmlns="http://www.w3.org/2000/svg">
+        <text x="90" y="20" text-anchor="end" fill="#8585a0"
+              font-family="Inter, sans-serif" font-size="13">hello</text>
+        <rect x="100" y="0" width="300" height="30" rx="4" fill="#22C55E" opacity="0.85"/>
+        <text x="408" y="20" fill="#f4f4f7"
+              font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">165</text>
+        
+        <text x="90" y="58" text-anchor="end" fill="#8585a0"
+              font-family="Inter, sans-serif" font-size="13">yes</text>
+        <rect x="100" y="38" width="129" height="30" rx="4" fill="#3B82F6" opacity="0.85"/>
+        <text x="237" y="58" fill="#f4f4f7"
+              font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">71</text>
+        
+        <text x="90" y="96" text-anchor="end" fill="#8585a0"
+              font-family="Inter, sans-serif" font-size="13">model</text>
+        <rect x="100" y="76" width="109" height="30" rx="4" fill="#F59E0B" opacity="0.85"/>
+        <text x="217" y="96" fill="#f4f4f7"
+              font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">60</text>
+        
+        <text x="90" y="134" text-anchor="end" fill="#8585a0"
+              font-family="Inter, sans-serif" font-size="13">no</text>
+        <rect x="100" y="114" width="94" height="30" rx="4" fill="#EF4444" opacity="0.85"/>
+        <text x="202" y="134" fill="#f4f4f7"
+              font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">52</text>
+        
+        <text x="90" y="172" text-anchor="end" fill="#8585a0"
+              font-family="Inter, sans-serif" font-size="13">stop</text>
+        <rect x="100" y="152" width="63" height="30" rx="4" fill="#A855F7" opacity="0.85"/>
+        <text x="171" y="172" fill="#f4f4f7"
+              font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">35</text>
+        
+        <text x="90" y="210" text-anchor="end" fill="#8585a0"
+              font-family="Inter, sans-serif" font-size="13">thanks</text>
+        <rect x="100" y="190" width="56" height="30" rx="4" fill="#06B6D4" opacity="0.85"/>
+        <text x="164" y="210" fill="#f4f4f7"
+              font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">31</text>
+        
+        <text x="90" y="248" text-anchor="end" fill="#8585a0"
+              font-family="Inter, sans-serif" font-size="13">hi</text>
+        <rect x="100" y="228" width="29" height="30" rx="4" fill="#F97316" opacity="0.85"/>
+        <text x="137" y="248" fill="#f4f4f7"
+              font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">16</text>
+        
+        <text x="90" y="286" text-anchor="end" fill="#8585a0"
+              font-family="Inter, sans-serif" font-size="13">help</text>
+        <rect x="100" y="266" width="23" height="30" rx="4" fill="#10B981" opacity="0.85"/>
+        <text x="131" y="286" fill="#f4f4f7"
+              font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">13</text>
+        
+        <text x="90" y="324" text-anchor="end" fill="#8585a0"
+              font-family="Inter, sans-serif" font-size="13">please</text>
+        <rect x="100" y="304" width="10" height="30" rx="4" fill="#22C55E" opacity="0.85"/>
+        <text x="118" y="324" fill="#f4f4f7"
+              font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">6</text>
+        </svg>
+        </div>
+        <div>
+            <h3>Distribution Donut</h3>
+            <div style="text-align:center;padding:20px">
+                <svg width="200" height="200" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="100" cy="100" r="70" fill="none" stroke="#1a1a2e" stroke-width="24"/>
+        <circle cx="100" cy="100" r="70" fill="none" stroke="#22C55E" stroke-width="24"
+                stroke-dasharray="365.4 439.8" stroke-dashoffset="0"
+                transform="rotate(-90 100 100)" opacity="0.9"/>
+        <circle cx="100" cy="100" r="70" fill="none" stroke="#EF4444" stroke-width="24"
+                stroke-dasharray="74.4 439.8" stroke-dashoffset="-365.4"
+                transform="rotate(-90 100 100)" opacity="0.9"/>
+        <text x="100" y="92" text-anchor="middle" fill="#f4f4f7"
+              font-family="Inter, sans-serif" font-size="28" font-weight="700">83%</text>
+        <text x="100" y="114" text-anchor="middle" fill="#8585a0"
+              font-family="Inter, sans-serif" font-size="12">accept rate</text>
+    </svg>
+            </div>
+            <div style="display:flex;gap:16px;justify-content:center;margin-top:12px">
+                <span><span class="tag tag-green">●</span> Accepted (373)</span>
+                <span><span class="tag tag-red">●</span> Rejected (76)</span>
+            </div>
+        </div>
+    </div>
+    <div class="alert alert-danger">Severe class imbalance: smallest class has 6 samples vs largest with 165 (ratio 3.6%). Collect more samples for underrepresented classes.</div>
+</div>
+
+<!-- ── Quality Metrics ── -->
+<h2>2. Per-Class Quality Metrics</h2>
+<div class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>Label</th><th>Samples</th><th>Brightness</th><th>Blur (Laplacian)</th>
+            </tr>
+        </thead>
+        <tbody><tr>
+            <td style="padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.05);font-weight:600">✅ hello</td>
+            <td style="padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace">165</td>
+            <td style="padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.05)"><div style="background:#1a1a2e;border-radius:6px;height:10px;width:100px;overflow:hidden;display:inline-block;vertical-align:middle"><div style="width:52%;height:100%;background:#F59E0B;border-radius:6px"></div></div> <span style="font-family:JetBrains Mono,monospace;font-size:12px;color:#8585a0">103</span></td>
+            <td style="padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.05)"><div style="background:#1a1a2e;border-radius:6px;height:10px;width:100px;overflow:hidden;display:inline-block;vertical-align:middle"><div style="width:28%;height:100%;background:#3B82F6;border-radius:6px"></div></div> <span style="font-family:JetBrains Mono,monospace;font-size:12px;color:#8585a0">852</span></td>
+        </tr><tr>
+            <td style="padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.05);font-weight:600">🔴 help</td>
+            <td style="padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace">13</td>
+            <td style="padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.05)"><div style="background:#1a1a2e;border-radius:6px;height:10px;width:100px;overflow:hidden;display:inline-block;vertical-align:middle"><div style="width:72%;height:100%;background:#F59E0B;border-radius:6px"></div></div> <span style="font-family:JetBrains Mono,monospace;font-size:12px;color:#8585a0">144</span></td>
+            <td style="padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.05)"><div style="background:#1a1a2e;border-radius:6px;height:10px;width:100px;overflow:hidden;display:inline-block;vertical-align:middle"><div style="width:4%;height:100%;background:#3B82F6;border-radius:6px"></div></div> <span style="font-family:JetBrains Mono,monospace;font-size:12px;color:#8585a0">129</span></td>
+        </tr><tr>
+            <td style="padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.05);font-weight:600">🔴 hi</td>
+            <td style="padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace">16</td>
+            <td style="padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.05)"><div style="background:#1a1a2e;border-radius:6px;height:10px;width:100px;overflow:hidden;display:inline-block;vertical-align:middle"><div style="width:50%;height:100%;background:#F59E0B;border-radius:6px"></div></div> <span style="font-family:JetBrains Mono,monospace;font-size:12px;color:#8585a0">100</span></td>
+            <td style="padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.05)"><div style="background:#1a1a2e;border-radius:6px;height:10px;width:100px;overflow:hidden;display:inline-block;vertical-align:middle"><div style="width:9%;height:100%;background:#3B82F6;border-radius:6px"></div></div> <span style="font-family:JetBrains Mono,monospace;font-size:12px;color:#8585a0">256</span></td>
+        </tr><tr>
+            <td style="padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.05);font-weight:600">⚠️ model</td>
+            <td style="padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace">60</td>
+            <td style="padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.05)"><div style="background:#1a1a2e;border-radius:6px;height:10px;width:100px;overflow:hidden;display:inline-block;vertical-align:middle"><div style="width:51%;height:100%;background:#F59E0B;border-radius:6px"></div></div> <span style="font-family:JetBrains Mono,monospace;font-size:12px;color:#8585a0">101</span></td>
+            <td style="padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.05)"><div style="background:#1a1a2e;border-radius:6px;height:10px;width:100px;overflow:hidden;display:inline-block;vertical-align:middle"><div style="width:0%;height:100%;background:#3B82F6;border-radius:6px"></div></div> <span style="font-family:JetBrains Mono,monospace;font-size:12px;color:#8585a0">8</span></td>
+        </tr><tr>
+            <td style="padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.05);font-weight:600">⚠️ no</td>
+            <td style="padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace">52</td>
+            <td style="padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.05)"><div style="background:#1a1a2e;border-radius:6px;height:10px;width:100px;overflow:hidden;display:inline-block;vertical-align:middle"><div style="width:51%;height:100%;background:#F59E0B;border-radius:6px"></div></div> <span style="font-family:JetBrains Mono,monospace;font-size:12px;color:#8585a0">103</span></td>
+            <td style="padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.05)"><div style="background:#1a1a2e;border-radius:6px;height:10px;width:100px;overflow:hidden;display:inline-block;vertical-align:middle"><div style="width:72%;height:100%;background:#3B82F6;border-radius:6px"></div></div> <span style="font-family:JetBrains Mono,monospace;font-size:12px;color:#8585a0">2147</span></td>
+        </tr><tr>
+            <td style="padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.05);font-weight:600">🔴 please</td>
+            <td style="padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace">6</td>
+            <td style="padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.05)"><div style="background:#1a1a2e;border-radius:6px;height:10px;width:100px;overflow:hidden;display:inline-block;vertical-align:middle"><div style="width:53%;height:100%;background:#F59E0B;border-radius:6px"></div></div> <span style="font-family:JetBrains Mono,monospace;font-size:12px;color:#8585a0">107</span></td>
+            <td style="padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.05)"><div style="background:#1a1a2e;border-radius:6px;height:10px;width:100px;overflow:hidden;display:inline-block;vertical-align:middle"><div style="width:4%;height:100%;background:#3B82F6;border-radius:6px"></div></div> <span style="font-family:JetBrains Mono,monospace;font-size:12px;color:#8585a0">129</span></td>
+        </tr><tr>
+            <td style="padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.05);font-weight:600">⚠️ stop</td>
+            <td style="padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace">35</td>
+            <td style="padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.05)"><div style="background:#1a1a2e;border-radius:6px;height:10px;width:100px;overflow:hidden;display:inline-block;vertical-align:middle"><div style="width:51%;height:100%;background:#F59E0B;border-radius:6px"></div></div> <span style="font-family:JetBrains Mono,monospace;font-size:12px;color:#8585a0">103</span></td>
+            <td style="padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.05)"><div style="background:#1a1a2e;border-radius:6px;height:10px;width:100px;overflow:hidden;display:inline-block;vertical-align:middle"><div style="width:61%;height:100%;background:#3B82F6;border-radius:6px"></div></div> <span style="font-family:JetBrains Mono,monospace;font-size:12px;color:#8585a0">1816</span></td>
+        </tr><tr>
+            <td style="padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.05);font-weight:600">⚠️ thanks</td>
+            <td style="padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace">31</td>
+            <td style="padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.05)"><div style="background:#1a1a2e;border-radius:6px;height:10px;width:100px;overflow:hidden;display:inline-block;vertical-align:middle"><div style="width:54%;height:100%;background:#F59E0B;border-radius:6px"></div></div> <span style="font-family:JetBrains Mono,monospace;font-size:12px;color:#8585a0">108</span></td>
+            <td style="padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.05)"><div style="background:#1a1a2e;border-radius:6px;height:10px;width:100px;overflow:hidden;display:inline-block;vertical-align:middle"><div style="width:64%;height:100%;background:#3B82F6;border-radius:6px"></div></div> <span style="font-family:JetBrains Mono,monospace;font-size:12px;color:#8585a0">1932</span></td>
+        </tr><tr>
+            <td style="padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.05);font-weight:600">⚠️ yes</td>
+            <td style="padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace">71</td>
+            <td style="padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.05)"><div style="background:#1a1a2e;border-radius:6px;height:10px;width:100px;overflow:hidden;display:inline-block;vertical-align:middle"><div style="width:57%;height:100%;background:#F59E0B;border-radius:6px"></div></div> <span style="font-family:JetBrains Mono,monospace;font-size:12px;color:#8585a0">114</span></td>
+            <td style="padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.05)"><div style="background:#1a1a2e;border-radius:6px;height:10px;width:100px;overflow:hidden;display:inline-block;vertical-align:middle"><div style="width:71%;height:100%;background:#3B82F6;border-radius:6px"></div></div> <span style="font-family:JetBrains Mono,monospace;font-size:12px;color:#8585a0">2136</span></td>
+        </tr></tbody>
+    </table>
+    <div style="margin-top:12px;font-size:0.8rem;color:var(--text3)">
+        Brightness: mean pixel intensity (ideal: ~128). Blur: Laplacian variance (higher = sharper). Thresholds: brightness ≥ 25, blur ≥ 30.
+    </div>
+</div>
+
+<!-- ── Rejection Breakdown ── -->
+<h2>3. Rejection Analysis</h2>
+<div class="card">
+    <h3>Rejection Reasons</h3>
+    <svg width="500" height="48" xmlns="http://www.w3.org/2000/svg">
+        <text x="90" y="20" text-anchor="end" fill="#8585a0"
+              font-family="Inter, sans-serif" font-size="13">blurry</text>
+        <rect x="100" y="0" width="300" height="30" rx="4" fill="#22C55E" opacity="0.85"/>
+        <text x="408" y="20" fill="#f4f4f7"
+              font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">76</text>
+        </svg>
+    <div style="margin-top:16px">
+        <h3>Rejected Samples</h3>
+        <table>
+            <thead>
+                <tr><th>Label</th><th>File</th><th>Reason</th><th>Detail</th></tr>
+            </thead>
+            <tbody><tr>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">hello</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">live_20260724_135552_658125.jpg</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05)">🔍 Blur</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-size:12px;color:#8585a0">Laplacian variance 22.97 &lt; 30.0</td>
+        </tr><tr>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">hello</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">live_20260724_135554_792099.jpg</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05)">🔍 Blur</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-size:12px;color:#8585a0">Laplacian variance 20.84 &lt; 30.0</td>
+        </tr><tr>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">hello</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">live_20260724_135558_020992.jpg</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05)">🔍 Blur</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-size:12px;color:#8585a0">Laplacian variance 16.98 &lt; 30.0</td>
+        </tr><tr>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">hello</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">live_20260724_135558_247354.jpg</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05)">🔍 Blur</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-size:12px;color:#8585a0">Laplacian variance 19.21 &lt; 30.0</td>
+        </tr><tr>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">hello</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">live_20260724_135558_687587.jpg</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05)">🔍 Blur</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-size:12px;color:#8585a0">Laplacian variance 20.91 &lt; 30.0</td>
+        </tr><tr>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">hello</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">live_20260724_135559_273250.jpg</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05)">🔍 Blur</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-size:12px;color:#8585a0">Laplacian variance 24.01 &lt; 30.0</td>
+        </tr><tr>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">hello</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">live_20260724_135600_454090.jpg</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05)">🔍 Blur</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-size:12px;color:#8585a0">Laplacian variance 24.01 &lt; 30.0</td>
+        </tr><tr>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">hello</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">word_20260729_200513_809241_frame_24.jpg</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05)">🔍 Blur</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-size:12px;color:#8585a0">Laplacian variance 28.03 &lt; 30.0</td>
+        </tr><tr>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">hello</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">word_20260729_200513_809241_frame_25.jpg</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05)">🔍 Blur</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-size:12px;color:#8585a0">Laplacian variance 28.80 &lt; 30.0</td>
+        </tr><tr>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">hello</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">word_20260729_200513_809241_frame_26.jpg</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05)">🔍 Blur</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-size:12px;color:#8585a0">Laplacian variance 27.01 &lt; 30.0</td>
+        </tr><tr>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">hello</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">word_20260729_200513_809241_frame_27.jpg</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05)">🔍 Blur</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-size:12px;color:#8585a0">Laplacian variance 27.32 &lt; 30.0</td>
+        </tr><tr>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">help</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">live_20260724_135733_591851.jpg</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05)">🔍 Blur</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-size:12px;color:#8585a0">Laplacian variance 13.96 &lt; 30.0</td>
+        </tr><tr>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">hi</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">live_20260723_213619_728081.jpg</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05)">🔍 Blur</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-size:12px;color:#8585a0">Laplacian variance 19.36 &lt; 30.0</td>
+        </tr><tr>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">hi</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">live_20260723_213621_787289.jpg</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05)">🔍 Blur</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-size:12px;color:#8585a0">Laplacian variance 20.91 &lt; 30.0</td>
+        </tr><tr>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">hi</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">live_20260723_213627_017221.jpg</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05)">🔍 Blur</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-size:12px;color:#8585a0">Laplacian variance 22.49 &lt; 30.0</td>
+        </tr><tr>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">hi</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">live_20260723_213631_764270.jpg</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05)">🔍 Blur</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-size:12px;color:#8585a0">Laplacian variance 19.99 &lt; 30.0</td>
+        </tr><tr>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">model</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">word_20260731_155212_235285_frame_01.jpg</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05)">🔍 Blur</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-size:12px;color:#8585a0">Laplacian variance 8.25 &lt; 30.0</td>
+        </tr><tr>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">model</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">word_20260731_155212_235285_frame_02.jpg</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05)">🔍 Blur</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-size:12px;color:#8585a0">Laplacian variance 7.95 &lt; 30.0</td>
+        </tr><tr>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">model</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">word_20260731_155212_235285_frame_03.jpg</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05)">🔍 Blur</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-size:12px;color:#8585a0">Laplacian variance 8.33 &lt; 30.0</td>
+        </tr><tr>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">model</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">word_20260731_155212_235285_frame_04.jpg</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05)">🔍 Blur</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-size:12px;color:#8585a0">Laplacian variance 7.67 &lt; 30.0</td>
+        </tr><tr>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">model</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">word_20260731_155212_235285_frame_05.jpg</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05)">🔍 Blur</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-size:12px;color:#8585a0">Laplacian variance 8.40 &lt; 30.0</td>
+        </tr><tr>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">model</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">word_20260731_155212_235285_frame_06.jpg</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05)">🔍 Blur</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-size:12px;color:#8585a0">Laplacian variance 8.11 &lt; 30.0</td>
+        </tr><tr>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">model</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">word_20260731_155212_235285_frame_07.jpg</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05)">🔍 Blur</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-size:12px;color:#8585a0">Laplacian variance 8.23 &lt; 30.0</td>
+        </tr><tr>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">model</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">word_20260731_155212_235285_frame_08.jpg</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05)">🔍 Blur</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-size:12px;color:#8585a0">Laplacian variance 8.39 &lt; 30.0</td>
+        </tr><tr>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">model</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">word_20260731_155212_235285_frame_09.jpg</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05)">🔍 Blur</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-size:12px;color:#8585a0">Laplacian variance 8.63 &lt; 30.0</td>
+        </tr><tr>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">model</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">word_20260731_155212_235285_frame_10.jpg</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05)">🔍 Blur</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-size:12px;color:#8585a0">Laplacian variance 7.27 &lt; 30.0</td>
+        </tr><tr>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">model</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">word_20260731_155212_235285_frame_11.jpg</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05)">🔍 Blur</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-size:12px;color:#8585a0">Laplacian variance 6.67 &lt; 30.0</td>
+        </tr><tr>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">model</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">word_20260731_155212_235285_frame_12.jpg</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05)">🔍 Blur</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-size:12px;color:#8585a0">Laplacian variance 5.91 &lt; 30.0</td>
+        </tr><tr>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">model</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">word_20260731_155212_235285_frame_13.jpg</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05)">🔍 Blur</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-size:12px;color:#8585a0">Laplacian variance 7.64 &lt; 30.0</td>
+        </tr><tr>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">model</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-family:JetBrains Mono,monospace;font-size:12px">word_20260731_155212_235285_frame_14.jpg</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05)">🔍 Blur</td>
+            <td style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-size:12px;color:#8585a0">Laplacian variance 13.75 &lt; 30.0</td>
+        </tr></tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ── Thresholds ── -->
+<h2>4. Quality Gates &amp; Thresholds</h2>
+<div class="card">
+    <div class="grid-2">
+        <div>
+            <h3>Rejection Criteria</h3>
+            <table>
+                <thead><tr><th>Gate</th><th>Metric</th><th>Threshold</th></tr></thead>
+                <tbody>
+                    <tr><td>🔲 Empty crop</td><td>Image variance</td><td style="font-family:JetBrains Mono,monospace">&lt; 10</td></tr>
+                    <tr><td>🌑 Dark frame</td><td>Mean brightness</td><td style="font-family:JetBrains Mono,monospace">&lt; 25</td></tr>
+                    <tr><td>🔍 Blurry</td><td>Laplacian variance</td><td style="font-family:JetBrains Mono,monospace">&lt; 30</td></tr>
+                    <tr><td>👤 No face</td><td>MediaPipe fallback</td><td style="font-family:JetBrains Mono,monospace">Fallback used</td></tr>
+                    <tr><td>👁 Partial</td><td>Mouth coverage</td><td style="font-family:JetBrains Mono,monospace">&lt; 1.2%</td></tr>
+                    <tr><td>🔁 Duplicate (exact)</td><td>SHA-256 match</td><td style="font-family:JetBrains Mono,monospace">Byte-identical</td></tr>
+                    <tr><td>🔁 Duplicate (near)</td><td>pHash Hamming dist</td><td style="font-family:JetBrains Mono,monospace">≤ 6 bits</td></tr>
+                    <tr><td>🔁 Intra-burst dup</td><td>pHash Hamming dist</td><td style="font-family:JetBrains Mono,monospace">≤ 3 bits</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div>
+            <h3>Collection Pipeline Integration</h3>
+            <p style="font-size:0.9rem;color:var(--text2);margin-bottom:12px">
+                Every save path now runs the validation gates:
+            </p>
+            <ul style="font-size:0.9rem;color:var(--text2);list-style:none;padding:0">
+                <li class="rec"><strong>Single frame (browser)</strong> — validate_single() with full face metadata</li>
+                <li class="rec"><strong>30-frame word burst</strong> — validate_batch() with intra-burst dedup</li>
+                <li class="rec"><strong>MP4 upload</strong> — per-frame validation with face metadata</li>
+                <li class="rec"><strong>Full audit button</strong> — scans all existing samples, moves rejects</li>
+            </ul>
+            <p style="font-size:0.9rem;color:var(--text2);margin-top:12px">
+                Rejected samples are saved to <code style="color:var(--purple)">dataset/rejected/&lt;reason&gt;/</code>
+                with a JSON sidecar containing metrics and rejection detail.
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- ── Recommendations ── -->
+<h2>5. Recommendations</h2>
+<div class="card">
+    <div class="alert alert-danger">
+        <strong>🔴 Critical: Severe class imbalance.</strong> The <code>please</code> class has only 6 samples while <code>hello</code> has 165.
+        Collect at least 50–100 varied samples for each class to prevent overfitting.
+    </div>
+    <div class="alert alert-danger">
+        <strong>🔴 Critical: <code>model</code> class is all-blurry.</strong> All 60 samples in the <code>model</code> class fail blur detection
+        (Laplacian variance &lt; 30). These are low-resolution crops that should be re-collected at 640×480 with better lighting.
+    </div>
+    <div class="alert alert-warning">
+        <strong>🟡 Low brightness across dataset.</strong> Mean brightness is 106 (ideal: ~128).
+        Improve lighting conditions during collection to ensure clear mouth visibility.
+    </div>
+    <div class="rec"><strong>Collect 100+ samples per class</strong> — current range is 6 to 165. The classifier needs balanced representation.</div>
+    <div class="rec"><strong>Use the 30-frame burst mode</strong> — it captures temporal variety and the intra-burst dedup filter removes redundant frames.</div>
+    <div class="rec"><strong>Re-collect the <code>model</code> class</strong> — these are all blurry test frames. Replace with proper mouth crops.</div>
+    <div class="rec"><strong>Remove empty folders</strong> — <code>clear</code> and <code>lip</code> have 0 samples and create noise in the dataset listing.</div>
+    <div class="rec"><strong>Run the Full Quality Audit regularly</strong> — accessible from the Research &amp; Training Lab in the Streamlit app.</div>
+</div>
+
+<!-- ── Pipeline Architecture ── -->
+<h2>6. Pipeline Architecture</h2>
+<div class="card">
+    <div style="font-family:JetBrains Mono,monospace;font-size:0.85rem;line-height:1.8;color:var(--text2);background:#0a0a12;padding:20px;border-radius:8px;overflow-x:auto">
+<pre style="margin:0">
+  Webcam / Browser Capture / MP4 Upload
+         │
+         ▼
+  ┌─────────────────────────────────┐
+  │  MediaPipe Face Landmarker      │
+  │  → Mouth bounding box + crop    │
+  └─────────┬───────────────────────┘
+            │
+            ▼
+  ┌─────────────────────────────────┐
+  │  DatasetValidator               │
+  │  ├─ 1. Empty crop check         │
+  │  ├─ 2. Dark frame check         │
+  │  ├─ 3. Blur check               │
+  │  ├─ 4. Face detection check     │
+  │  ├─ 5. Partial visibility check │
+  │  ├─ 6. Exact duplicate (SHA256) │
+  │  └─ 7. Near-duplicate (pHash)   │
+  └─────────┬───────────────────────┘
+            │
+     ┌──────┴──────┐
+     │             │
+     ▼             ▼
+  dataset/      dataset/rejected/
+  &lt;label&gt;/      &lt;reason&gt;/
+  *.jpg         *.jpg + *.json
+</pre>
+    </div>
+</div>
+
+<div class="footer">
+    LipNet-AI Dataset Quality Report · Generated by dataset_validator.py · 2026-08-01 21:47:13
+</div>
+
+</body>
+</html>

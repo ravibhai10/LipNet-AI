@@ -1,0 +1,13 @@
+Layer Name: MaxPool3D Block 2
+Input Shape: (75, 23, 70, 256)
+Output Shape: (75, 11, 35, 256)
+Number of Parameters: 0
+
+Purpose of the Layer:
+  Further 2x spatial downsampling; builds translation invariance and reduces the feature-map size.
+
+What changed compared to the previous layer:
+  Spatial resolution halves again (23→11 rows, 70→35 cols).
+
+Why this layer is important in Lip Reading:
+  Aggressive downsampling reduces parameters and adds robustness to small mouth-position shifts.

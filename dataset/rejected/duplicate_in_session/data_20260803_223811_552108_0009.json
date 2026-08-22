@@ -1,0 +1,19 @@
+{
+  "label": "data",
+  "reason": "duplicate_in_session",
+  "detail": "Reviewer rejected sample 14",
+  "metrics": {
+    "brightness": 105.1922,
+    "blur": 29.036,
+    "contrast": 22.1673,
+    "tenengrad": 1614.0876,
+    "saturated_fraction": 0.0,
+    "pose_yaw": -2.8328,
+    "pose_roll": 1.3331,
+    "occlusion": 0.0,
+    "mouth_h": 52.0,
+    "face_detected": 1.0,
+    "motion_diff": 35.541
+  },
+  "saved_at": "2026-08-03T22:38:11"
+}

@@ -1,0 +1,79 @@
+{
+  "video": "How to pronounce DATA in British English - English with Collins Dictionary (1080p, h264, youtube).mp4",
+  "label": "data",
+  "fps": 25.0,
+  "frames_total": 507,
+  "frames_non_speaking": 0,
+  "frames_rejected": 122,
+  "frames_accepted": 385,
+  "reason_counts": {
+    "no_face": 116,
+    "extreme_blur": 6
+  },
+  "rejection_examples": {
+    "no_face": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "extreme_blur": [
+      58,
+      59,
+      445,
+      446,
+      447
+    ]
+  },
+  "duplicate_pairs": 259,
+  "consecutive_pairs": 384,
+  "duplicate_pct": 67.45,
+  "avg_blur": 60.83,
+  "avg_brightness": 137.21,
+  "avg_mouth_w": 105.91,
+  "avg_mouth_h": 55.81,
+  "pose_yaw_std": 1.6,
+  "pose_roll_std": 0.28,
+  "speaking_duration_s": 15.4,
+  "sequence_count": 6,
+  "sequences": [
+    {
+      "sample": "sample_0001",
+      "frames": 75,
+      "start_frame": 60,
+      "end_frame": 134
+    },
+    {
+      "sample": "sample_0002",
+      "frames": 75,
+      "start_frame": 135,
+      "end_frame": 209
+    },
+    {
+      "sample": "sample_0003",
+      "frames": 75,
+      "start_frame": 210,
+      "end_frame": 284
+    },
+    {
+      "sample": "sample_0004",
+      "frames": 75,
+      "start_frame": 285,
+      "end_frame": 359
+    },
+    {
+      "sample": "sample_0005",
+      "frames": 75,
+      "start_frame": 360,
+      "end_frame": 434
+    },
+    {
+      "sample": "sample_0006",
+      "frames": 10,
+      "start_frame": 435,
+      "end_frame": 444
+    }
+  ],
+  "process_s": 8.99
+}

@@ -1,0 +1,15 @@
+{
+  "label": "yes",
+  "reason": "no_face",
+  "detail": "v4 hard reject: no_face",
+  "metrics": {
+    "_sha256": "37a1bf393f339f8c5ac755e9ddc46497fd460dab3cbab6f9deb16ef04be74a64",
+    "phash": 0.0,
+    "brightness": 0.0,
+    "blur": 0.0,
+    "variance": 0.0,
+    "coverage": 0.0031,
+    "_frame": 174.0
+  },
+  "saved_at": "2026-08-05T08:19:10"
+}

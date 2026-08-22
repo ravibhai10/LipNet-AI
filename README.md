@@ -49,6 +49,47 @@ This produces `models/mouth_label_classifier.keras`, its label map, and an accur
 
 Lip movements alone cannot reliably distinguish every English letter (many letters look identical when spoken), so the custom classifier is intended for a practical set of chosen letters/short words rather than an unsupported claim of 1,000+ individually accurate English labels.
 
+## Automatic dataset builder (`pipeline autobuild`)
+
+Turn MP4 files **or YouTube URLs** into a quality-scored, speech-gated, labeled
+mouth-crop dataset without per-frame manual work. The builder:
+
+1. Resolves local files/globs and downloads YouTube URLs (`yt-dlp`).
+2. Detects speaking segments from **audio** (PyAV energy VAD) fused with mouth
+   motion, and ignores silence.
+3. Tracks the **largest face** and a per-video **speaker id**, estimates pose
+   (yaw/roll) and occlusion from the face mesh.
+4. Runs the full quality gate set: blur, under/over-exposure, pose rotation,
+   occlusion, tiny mouth, motion blur, no-face and duplicates.
+5. Scores every crop 0–100 and keeps the **highest-quality** samples per
+   (label, recording session), deduplicating with perceptual hashes.
+6. Labels frames from a transcript — **SRT/VTT subtitle** or Whisper
+   (`faster-whisper`, optional) — with timestamp alignment, or from one
+   `--label` for the whole clip.
+7. Saves metadata per sample: video, frame, timestamp, brightness, blur, pose,
+   quality, speaker id, session id.
+
+```powershell
+# Single label for a whole clip
+.\venv\Scripts\python.exe -m pipeline autobuild --inputs video.mp4 --label hello
+
+# Transcript-driven labels (creates dataset/hello/, dataset/world/, ...)
+.\venv\Scripts\python.exe -m pipeline autobuild --inputs video.mp4 --transcript sub.srt
+
+# YouTube + Whisper transcription (needs: pip install faster-whisper)
+.\venv\Scripts\python.exe -m pipeline autobuild --inputs "https://www.youtube.com/watch?v=..." --transcribe
+
+# Skip the preview step and commit immediately
+.\venv\Scripts\python.exe -m pipeline autobuild --inputs video.mp4 --label yes --auto-approve
+```
+
+The result is staged into `dataset/_pending/<session>/` for preview in the
+Streamlit **Research & Training** tab (Auto dataset builder panel) or with
+`python -m pipeline review`. Committing writes to `dataset/<label>/`, updates
+`dataset/saved_samples.json` with the full metadata, registers perceptual
+hashes for future duplicate detection, and snapshots a dataset version. Run
+`python -m pipeline autobuild --help` for all options.
+
 ## Hugging Face lip-reading data
 
 The project includes `download_hf_metadata.py` for [MultiVSR](https://huggingface.co/datasets/sindhuhegde/multivsr), an English-inclusive lip-reading corpus. It downloads only a selected number of transcript metadata rows, not the approximately 43 GB video archive:

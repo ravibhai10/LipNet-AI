@@ -1,0 +1,23 @@
+{
+  "layer_name": "Conv3D Block 2",
+  "stage_folder": "conv3d_block_2",
+  "input_shape": [
+    75,
+    23,
+    70,
+    128
+  ],
+  "output_shape": [
+    75,
+    23,
+    70,
+    256
+  ],
+  "batch_dimension_included": false,
+  "num_parameters": 884992,
+  "purpose": "Learn mid-level visual features — lip shapes, mouth openings and phonetic articulations — with 256 filters.",
+  "change_from_previous_layer": "Feature depth grows from 128 to 256 channels; spatial resolution is unchanged.",
+  "importance_in_lip_reading": "Mid-level features encode actual lip gestures, crucial to distinguishing similar words.",
+  "source": "Real recorded sample (dataset/hello/word_20260803_222741_905665)",
+  "normalization": "z-score (mean 0, std 1) — same as app inference"
+}

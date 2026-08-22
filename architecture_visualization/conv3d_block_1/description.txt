@@ -1,0 +1,13 @@
+Layer Name: Conv3D Block 1
+Input Shape: (75, 46, 140, 1)
+Output Shape: (75, 46, 140, 128)
+Number of Parameters: 3,584
+
+Purpose of the Layer:
+  Extract low-level spatio-temporal features (lip edges, contours, subtle mouth-motion patterns) using 128 3-D convolution filters.
+
+What changed compared to the previous layer:
+  Raw pixel values are convolved with 128 learned 3×3×3 filters + ReLU, forming 128 activation maps.
+
+Why this layer is important in Lip Reading:
+  The first spatio-temporal filters are the foundation — they detect the motions and edges that all later layers build on.

@@ -1,5 +1,6 @@
 from pathlib import Path
 import argparse
+import sys
 import urllib.request
 
 import cv2
@@ -11,35 +12,29 @@ from mediapipe.tasks import python
 from mediapipe.tasks.python import vision
 
 
-MODEL_TASK_URL = (
-    "https://storage.googleapis.com/mediapipe-models/"
-    "face_landmarker/face_landmarker/float16/1/face_landmarker.task"
-)
-MODEL_TASK_PATH = Path("models") / "face_landmarker.task"
+# Make app/ importable so the persistent prediction log resolves.
+sys.path.insert(0, str(Path(__file__).resolve().parent / "app"))
+from prediction_log import append_prediction_log
+
+from mediapipe_utils import ensure_model, MOUTH_LANDMARKS
 IMG_SIZE = 64
 
 
-def ensure_task_model():
-    MODEL_TASK_PATH.parent.mkdir(parents=True, exist_ok=True)
-    if not MODEL_TASK_PATH.exists():
-        urllib.request.urlretrieve(MODEL_TASK_URL, MODEL_TASK_PATH)
-    return MODEL_TASK_PATH
-
-
 def build_landmarker():
-    ensure_task_model()
+    model_path = ensure_model()
     options = vision.FaceLandmarkerOptions(
-        base_options=python.BaseOptions(model_asset_path=str(MODEL_TASK_PATH)),
+        base_options=python.BaseOptions(model_asset_path=str(model_path)),
         running_mode=vision.RunningMode.IMAGE,
         num_faces=1,
     )
     return vision.FaceLandmarker.create_from_options(options)
 
 
+from mediapipe_utils import get_dataset_labels
+
+
 def get_labels():
-    root = Path("dataset")
-    labels = sorted([d.name for d in root.iterdir() if d.is_dir()])
-    return labels
+    return get_dataset_labels()
 
 
 def predict_image(model, img):
@@ -58,13 +53,18 @@ def run_image(model, path):
         return
     idx, p = predict_image(model, img)
     labels = get_labels()
-    print(f'Predicted: {labels[idx]} ({p*100:.1f}%)')
+    label = labels[idx] if idx < len(labels) else '?'
+    print(f'Predicted: {label} ({p*100:.1f}%)')
+    append_prediction_log({"prediction": label, "confidence": float(p),
+                           "state": "predict_cli_image"})
 
 
 def run_webcam(model):
     landmarker = build_landmarker()
     cap = cv2.VideoCapture(0)
     print('Press q to quit')
+    log_every = 15  # persist a prediction to the log at most ~1x per 0.5 s
+    frame_log_counter = 0
     with landmarker:
         while True:
             ret, frame = cap.read()
@@ -94,8 +94,14 @@ def run_webcam(model):
             if mouth_crop is not None and mouth_crop.size!=0:
                 idx, p = predict_image(model, mouth_crop)
                 labels = get_labels()
-                txt = f'{labels[idx]} ({p*100:.1f}%)'
+                label = labels[idx] if idx < len(labels) else '?'
+                txt = f'{label} ({p*100:.1f}%)'
                 cv2.putText(frame, txt, (10,30), cv2.FONT_HERSHEY_SIMPLEX, 1, (0,255,255),2)
+                frame_log_counter += 1
+                if frame_log_counter % log_every == 0:
+                    append_prediction_log({"prediction": label,
+                                           "confidence": float(p),
+                                           "state": "predict_cli_webcam"})
 
             cv2.imshow('Predict', frame)
             if cv2.waitKey(1) & 0xFF == ord('q'):

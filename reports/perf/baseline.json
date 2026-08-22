@@ -1,0 +1,30 @@
+{
+  "mode": "baseline_long",
+  "wall_s": 11.943,
+  "peak_rss_mb": 392.9,
+  "frames": 1500,
+  "candidates": 160,
+  "rejected": 457,
+  "read_s": 11.47,
+  "fps": 125.6,
+  "summary": {
+    "frames": 1500,
+    "fps": 25.0,
+    "read_seconds": 11.47,
+    "speech_frames": 744,
+    "audio_mask_frames": null,
+    "visual_mask_frames": 744,
+    "sampled": 744,
+    "candidates_before_topk": 163,
+    "topk_dropped_dup": 3,
+    "candidates": 160,
+    "sessions": 20,
+    "speakers": 1,
+    "labels": {
+      "bench": 160
+    },
+    "auto_rejected": {
+      "blurry": 454
+    }
+  }
+}

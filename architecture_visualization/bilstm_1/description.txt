@@ -1,0 +1,13 @@
+Layer Name: Bidirectional LSTM 1
+Input Shape: (75, 6375)
+Output Shape: (75, 256)
+Number of Parameters: 6,660,096
+
+Purpose of the Layer:
+  Model the temporal evolution of mouth shapes over 75 frames in both directions (forward + backward), producing 256 hidden units per frame.
+
+What changed compared to the previous layer:
+  Visual vectors are replaced by a 256-unit bidirectional hidden-state sequence summarising mouth-motion context.
+
+Why this layer is important in Lip Reading:
+  The core of LipNet: bidirectional reading of mouth movement is what lets the model exploit both past and future frames.

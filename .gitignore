@@ -20,7 +20,19 @@ dist/
 
 # Logs
 *.log
+*.jsonl
 
 # ZIP checkpoints
 models - checkpoint 50.zip
 models - checkpoint 96.zip
+
+# Auto-builder YouTube download cache
+videos/
+
+# TensorFlow training cache (contains >100 MB files, exceeds GitHub limit)
+cache/
+
+# TF checkpoint transient state
+models/checkpoint
+models/checkpoint.data-*
+models/checkpoint.index

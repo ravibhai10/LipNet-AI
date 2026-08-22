@@ -1,0 +1,14 @@
+{
+  "label": "yes",
+  "reason": "duplicate_in_session",
+  "detail": "Reviewer rejected sample 7",
+  "metrics": {
+    "phash": 870833.0,
+    "brightness": 130.9567,
+    "blur": 84.1264,
+    "variance": 523.9104,
+    "coverage": 0.0031,
+    "_frame": 156.0
+  },
+  "saved_at": "2026-08-05T08:19:10"
+}

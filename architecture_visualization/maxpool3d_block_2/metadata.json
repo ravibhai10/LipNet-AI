@@ -1,0 +1,23 @@
+{
+  "layer_name": "MaxPool3D Block 2",
+  "stage_folder": "maxpool3d_block_2",
+  "input_shape": [
+    75,
+    23,
+    70,
+    256
+  ],
+  "output_shape": [
+    75,
+    11,
+    35,
+    256
+  ],
+  "batch_dimension_included": false,
+  "num_parameters": 0,
+  "purpose": "Further 2x spatial downsampling; builds translation invariance and reduces the feature-map size.",
+  "change_from_previous_layer": "Spatial resolution halves again (23→11 rows, 70→35 cols).",
+  "importance_in_lip_reading": "Aggressive downsampling reduces parameters and adds robustness to small mouth-position shifts.",
+  "source": "Real recorded sample (dataset/hello/word_20260803_222741_905665)",
+  "normalization": "z-score (mean 0, std 1) — same as app inference"
+}

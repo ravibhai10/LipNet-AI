@@ -1,0 +1,13 @@
+Layer Name: Conv3D Block 2
+Input Shape: (75, 23, 70, 128)
+Output Shape: (75, 23, 70, 256)
+Number of Parameters: 884,992
+
+Purpose of the Layer:
+  Learn mid-level visual features — lip shapes, mouth openings and phonetic articulations — with 256 filters.
+
+What changed compared to the previous layer:
+  Feature depth grows from 128 to 256 channels; spatial resolution is unchanged.
+
+Why this layer is important in Lip Reading:
+  Mid-level features encode actual lip gestures, crucial to distinguishing similar words.

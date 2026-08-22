@@ -1,0 +1,13 @@
+Layer Name: Conv3D Block 3
+Input Shape: (75, 11, 35, 256)
+Output Shape: (75, 11, 35, 75)
+Number of Parameters: 518,475
+
+Purpose of the Layer:
+  Learn high-level visual features that correspond to character-discriminative mouth configurations (75 filters).
+
+What changed compared to the previous layer:
+  Feature depth becomes 75 channels with higher-level spatio-temporal patterns.
+
+Why this layer is important in Lip Reading:
+  The deepest visual features must be discriminative enough for the LSTM to decode words from.

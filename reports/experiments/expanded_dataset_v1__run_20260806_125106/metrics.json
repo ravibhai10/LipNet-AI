@@ -1,0 +1,10 @@
+{
+  "total_epochs": 50,
+  "class_transfer": false,
+  "val_accuracy": 0.9347,
+  "test_accuracy": 0.4116,
+  "macro_f1": 0.3338,
+  "val_macro_f1": 0.8243,
+  "test_macro_f1": 0.3338,
+  "best_epoch": 31
+}

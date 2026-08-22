@@ -1,0 +1,23 @@
+{
+  "layer_name": "Conv3D Block 3",
+  "stage_folder": "conv3d_block_3",
+  "input_shape": [
+    75,
+    11,
+    35,
+    256
+  ],
+  "output_shape": [
+    75,
+    11,
+    35,
+    75
+  ],
+  "batch_dimension_included": false,
+  "num_parameters": 518475,
+  "purpose": "Learn high-level visual features that correspond to character-discriminative mouth configurations (75 filters).",
+  "change_from_previous_layer": "Feature depth becomes 75 channels with higher-level spatio-temporal patterns.",
+  "importance_in_lip_reading": "The deepest visual features must be discriminative enough for the LSTM to decode words from.",
+  "source": "Real recorded sample (dataset/hello/word_20260803_222741_905665)",
+  "normalization": "z-score (mean 0, std 1) — same as app inference"
+}

@@ -1,0 +1,23 @@
+{
+  "layer_name": "MaxPool3D Block 1",
+  "stage_folder": "maxpool3d_block_1",
+  "input_shape": [
+    75,
+    46,
+    140,
+    128
+  ],
+  "output_shape": [
+    75,
+    23,
+    70,
+    128
+  ],
+  "batch_dimension_included": false,
+  "num_parameters": 0,
+  "purpose": "Downsample the spatial dimensions by 2x while preserving all 75 timesteps, reducing compute for deeper layers.",
+  "change_from_previous_layer": "Spatial resolution halves (46→23 rows, 140→70 cols) but the temporal dimension and 128 channels remain.",
+  "importance_in_lip_reading": "Halving spatial size without touching time keeps enough temporal detail for alignment while cutting memory use.",
+  "source": "Real recorded sample (dataset/hello/word_20260803_222741_905665)",
+  "normalization": "z-score (mean 0, std 1) — same as app inference"
+}

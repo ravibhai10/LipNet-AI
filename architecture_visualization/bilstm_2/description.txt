@@ -1,0 +1,13 @@
+Layer Name: Bidirectional LSTM 2
+Input Shape: (75, 256)
+Output Shape: (75, 256)
+Number of Parameters: 394,240
+
+Purpose of the Layer:
+  Second bidirectional LSTM — captures word-level dynamics, co-articulation and longer-range lip-movement context.
+
+What changed compared to the previous layer:
+  A second bidirectional LSTM re-models the 256-unit hidden states, yielding a higher-level temporal representation.
+
+Why this layer is important in Lip Reading:
+  Stacking a second BiLSTM lets the network reason about whole words and co-articulation, directly improving CTC decoding.

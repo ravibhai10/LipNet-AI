@@ -1,0 +1,43 @@
+[
+  {
+    "name": "expanded_dataset_v1",
+    "run_id": "run_20260806_125106",
+    "created_at": "20260806_125106",
+    "kind": "single",
+    "dataset_version": "v_20260806_125105",
+    "config": {
+      "augment": "strong",
+      "class_balance": true,
+      "class_weights": true,
+      "hard_mining": false,
+      "focal_gamma": 0.0,
+      "focal_alpha": null,
+      "label_smoothing": 0.1,
+      "mixup_alpha": 0.0,
+      "cutmix_alpha": 0.0,
+      "cosine": true,
+      "ema": false,
+      "swa": false,
+      "use_macro_f1": true,
+      "epochs": 50,
+      "batch_size": 32,
+      "learning_rate": 0.001,
+      "min_learning_rate": 1e-06,
+      "warmup_epochs": 3,
+      "seed": 42,
+      "experiment": "expanded_dataset_v1",
+      "compare": false,
+      "augment_preview": true
+    },
+    "metrics": {
+      "total_epochs": 50,
+      "class_transfer": false,
+      "val_accuracy": 0.9347,
+      "test_accuracy": 0.4116,
+      "macro_f1": 0.3338,
+      "val_macro_f1": 0.8243,
+      "test_macro_f1": 0.3338,
+      "best_epoch": 31
+    }
+  }
+]

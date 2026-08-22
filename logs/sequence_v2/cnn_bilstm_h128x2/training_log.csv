@@ -1,0 +1,2 @@
+epoch,learning_rate,val_loss,val_sparse_categorical_accuracy
+0,0.0010000000474974513,1.3862943649291992,0.0

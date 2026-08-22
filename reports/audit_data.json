@@ -1,0 +1,601 @@
+{
+  "total_samples": 449,
+  "total_classes": 9,
+  "balance_ratio": 0.03636363636363636,
+  "balance_warning": "Severe class imbalance: smallest class has 6 samples vs largest with 165 (ratio 3.6%). Collect more samples for underrepresented classes.",
+  "mean_brightness": 106.05609247016051,
+  "mean_blur": 1190.1819000782646,
+  "per_class": [
+    {
+      "label": "clear",
+      "samples": 0,
+      "brightness": 0.0,
+      "blur": 0.0
+    },
+    {
+      "label": "hello",
+      "samples": 165,
+      "brightness": 103.18486473502915,
+      "blur": 852.0900002629836
+    },
+    {
+      "label": "help",
+      "samples": 13,
+      "brightness": 143.97476449845635,
+      "blur": 128.6362767277719
+    },
+    {
+      "label": "hi",
+      "samples": 16,
+      "brightness": 100.41938082298137,
+      "blur": 256.3620801621393
+    },
+    {
+      "label": "lip",
+      "samples": 0,
+      "brightness": 0.0,
+      "blur": 0.0
+    },
+    {
+      "label": "model",
+      "samples": 60,
+      "brightness": 101.01480590062111,
+      "blur": 8.295513856204108
+    },
+    {
+      "label": "no",
+      "samples": 52,
+      "brightness": 102.83839217775768,
+      "blur": 2146.7780085152244
+    },
+    {
+      "label": "please",
+      "samples": 6,
+      "brightness": 106.7591873706004,
+      "blur": 128.65623955560486
+    },
+    {
+      "label": "stop",
+      "samples": 35,
+      "brightness": 102.649195009393,
+      "blur": 1815.8571224153031
+    },
+    {
+      "label": "thanks",
+      "samples": 31,
+      "brightness": 108.27957194679611,
+      "blur": 1931.7199591993356
+    },
+    {
+      "label": "yes",
+      "samples": 71,
+      "brightness": 114.32214618297056,
+      "blur": 2136.370640570151
+    }
+  ],
+  "audit_results": {
+    "clear": {
+      "accepted": 0,
+      "rejected": 0,
+      "reasons": {}
+    },
+    "hello": {
+      "accepted": 154,
+      "rejected": 11,
+      "reasons": {
+        "blurry": 11
+      }
+    },
+    "help": {
+      "accepted": 12,
+      "rejected": 1,
+      "reasons": {
+        "blurry": 1
+      }
+    },
+    "hi": {
+      "accepted": 12,
+      "rejected": 4,
+      "reasons": {
+        "blurry": 4
+      }
+    },
+    "lip": {
+      "accepted": 0,
+      "rejected": 0,
+      "reasons": {}
+    },
+    "model": {
+      "accepted": 0,
+      "rejected": 60,
+      "reasons": {
+        "blurry": 60
+      }
+    },
+    "no": {
+      "accepted": 52,
+      "rejected": 0,
+      "reasons": {}
+    },
+    "please": {
+      "accepted": 6,
+      "rejected": 0,
+      "reasons": {}
+    },
+    "stop": {
+      "accepted": 35,
+      "rejected": 0,
+      "reasons": {}
+    },
+    "thanks": {
+      "accepted": 31,
+      "rejected": 0,
+      "reasons": {}
+    },
+    "yes": {
+      "accepted": 71,
+      "rejected": 0,
+      "reasons": {}
+    }
+  },
+  "total_accepted": 373,
+  "total_rejected": 76,
+  "rejection_details": [
+    {
+      "label": "hello",
+      "file": "live_20260724_135552_658125.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 22.97 < 30.0"
+    },
+    {
+      "label": "hello",
+      "file": "live_20260724_135554_792099.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 20.84 < 30.0"
+    },
+    {
+      "label": "hello",
+      "file": "live_20260724_135558_020992.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 16.98 < 30.0"
+    },
+    {
+      "label": "hello",
+      "file": "live_20260724_135558_247354.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 19.21 < 30.0"
+    },
+    {
+      "label": "hello",
+      "file": "live_20260724_135558_687587.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 20.91 < 30.0"
+    },
+    {
+      "label": "hello",
+      "file": "live_20260724_135559_273250.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 24.01 < 30.0"
+    },
+    {
+      "label": "hello",
+      "file": "live_20260724_135600_454090.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 24.01 < 30.0"
+    },
+    {
+      "label": "hello",
+      "file": "word_20260729_200513_809241_frame_24.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 28.03 < 30.0"
+    },
+    {
+      "label": "hello",
+      "file": "word_20260729_200513_809241_frame_25.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 28.80 < 30.0"
+    },
+    {
+      "label": "hello",
+      "file": "word_20260729_200513_809241_frame_26.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 27.01 < 30.0"
+    },
+    {
+      "label": "hello",
+      "file": "word_20260729_200513_809241_frame_27.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 27.32 < 30.0"
+    },
+    {
+      "label": "help",
+      "file": "live_20260724_135733_591851.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 13.96 < 30.0"
+    },
+    {
+      "label": "hi",
+      "file": "live_20260723_213619_728081.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 19.36 < 30.0"
+    },
+    {
+      "label": "hi",
+      "file": "live_20260723_213621_787289.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 20.91 < 30.0"
+    },
+    {
+      "label": "hi",
+      "file": "live_20260723_213627_017221.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 22.49 < 30.0"
+    },
+    {
+      "label": "hi",
+      "file": "live_20260723_213631_764270.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 19.99 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155212_235285_frame_01.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 8.25 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155212_235285_frame_02.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 7.95 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155212_235285_frame_03.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 8.33 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155212_235285_frame_04.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 7.67 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155212_235285_frame_05.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 8.40 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155212_235285_frame_06.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 8.11 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155212_235285_frame_07.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 8.23 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155212_235285_frame_08.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 8.39 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155212_235285_frame_09.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 8.63 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155212_235285_frame_10.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 7.27 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155212_235285_frame_11.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 6.67 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155212_235285_frame_12.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 5.91 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155212_235285_frame_13.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 7.64 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155212_235285_frame_14.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 13.75 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155212_235285_frame_15.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 12.54 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155212_235285_frame_16.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 11.55 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155212_235285_frame_17.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 12.56 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155212_235285_frame_18.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 10.91 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155212_235285_frame_19.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 9.83 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155212_235285_frame_20.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 10.03 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155212_235285_frame_21.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 9.09 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155212_235285_frame_22.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 7.57 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155212_235285_frame_23.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 7.05 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155212_235285_frame_24.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 5.95 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155212_235285_frame_25.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 5.82 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155212_235285_frame_26.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 6.04 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155212_235285_frame_27.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 5.96 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155212_235285_frame_28.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 5.70 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155212_235285_frame_29.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 5.50 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155212_235285_frame_30.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 5.44 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155216_711853_frame_01.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 10.26 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155216_711853_frame_02.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 10.42 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155216_711853_frame_03.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 9.94 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155216_711853_frame_04.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 6.74 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155216_711853_frame_05.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 5.72 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155216_711853_frame_06.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 6.35 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155216_711853_frame_07.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 5.94 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155216_711853_frame_08.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 5.22 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155216_711853_frame_09.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 9.62 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155216_711853_frame_10.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 13.75 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155216_711853_frame_11.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 14.73 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155216_711853_frame_12.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 12.51 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155216_711853_frame_13.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 10.84 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155216_711853_frame_14.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 10.43 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155216_711853_frame_15.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 10.27 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155216_711853_frame_16.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 9.91 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155216_711853_frame_17.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 9.92 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155216_711853_frame_18.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 8.89 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155216_711853_frame_19.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 8.23 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155216_711853_frame_20.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 12.14 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155216_711853_frame_21.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 6.77 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155216_711853_frame_22.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 6.83 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155216_711853_frame_23.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 6.30 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155216_711853_frame_24.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 5.76 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155216_711853_frame_25.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 5.77 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155216_711853_frame_26.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 5.70 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155216_711853_frame_27.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 5.47 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155216_711853_frame_28.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 5.39 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155216_711853_frame_29.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 5.82 < 30.0"
+    },
+    {
+      "label": "model",
+      "file": "word_20260731_155216_711853_frame_30.jpg",
+      "reason": "blurry",
+      "detail": "Laplacian variance 5.39 < 30.0"
+    }
+  ]
+}

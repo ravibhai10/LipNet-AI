@@ -1,0 +1,13 @@
+Layer Name: Softmax Output
+Input Shape: (75, 256)
+Output Shape: (75, 41)
+Number of Parameters: 10,537
+
+Purpose of the Layer:
+  Produce a per-timestep probability distribution over the 41 output classes (40 GRID characters + CTC blank).
+
+What changed compared to the previous layer:
+  Hidden states are mapped through a Dense layer + softmax into 41 per-character probabilities per timestep.
+
+Why this layer is important in Lip Reading:
+  Produces the character probabilities that CTC collapse/blank decoding turns into the final predicted sentence.

@@ -1,0 +1,127 @@
+{
+  "computed_at": "2026-08-06T12:51:05",
+  "dataset_root": "C:\\Users\\ravik\\OneDrive\\Desktop\\LipNet-main - Copy\\LipNet-main\\dataset",
+  "total_samples": 30569,
+  "total_classes": 17,
+  "balance_ratio": 0.0235,
+  "balance_warning": "Severe class imbalance: smallest class has 63 samples vs largest with 2684 (ratio 2.3%). Collect more samples for underrepresented classes.",
+  "per_class": [
+    {
+      "label": "a",
+      "count": 2332,
+      "mean_brightness": 156.29,
+      "mean_blur": 45.4
+    },
+    {
+      "label": "bye",
+      "count": 2288,
+      "mean_brightness": 146.29,
+      "mean_blur": 43.69
+    },
+    {
+      "label": "can",
+      "count": 2244,
+      "mean_brightness": 150.52,
+      "mean_blur": 49.78
+    },
+    {
+      "label": "cat",
+      "count": 2200,
+      "mean_brightness": 146.41,
+      "mean_blur": 52.04
+    },
+    {
+      "label": "demo",
+      "count": 2288,
+      "mean_brightness": 152.58,
+      "mean_blur": 41.45
+    },
+    {
+      "label": "dog",
+      "count": 2200,
+      "mean_brightness": 147.06,
+      "mean_blur": 47.54
+    },
+    {
+      "label": "hello",
+      "count": 2273,
+      "mean_brightness": 145.61,
+      "mean_blur": 48.86
+    },
+    {
+      "label": "here",
+      "count": 2684,
+      "mean_brightness": 154.94,
+      "mean_blur": 56.76
+    },
+    {
+      "label": "hi",
+      "count": 63,
+      "mean_brightness": 127.18,
+      "mean_blur": 171.21
+    },
+    {
+      "label": "is",
+      "count": 2376,
+      "mean_brightness": 154.71,
+      "mean_blur": 46.81
+    },
+    {
+      "label": "lips",
+      "count": 2332,
+      "mean_brightness": 147.52,
+      "mean_blur": 51.11
+    },
+    {
+      "label": "my",
+      "count": 2332,
+      "mean_brightness": 149.43,
+      "mean_blur": 46.56
+    },
+    {
+      "label": "no",
+      "count": 120,
+      "mean_brightness": 104.0,
+      "mean_blur": 48.19
+    },
+    {
+      "label": "read",
+      "count": 2376,
+      "mean_brightness": 152.96,
+      "mean_blur": 53.96
+    },
+    {
+      "label": "test",
+      "count": 88,
+      "mean_brightness": 127.15,
+      "mean_blur": 18.98
+    },
+    {
+      "label": "yes",
+      "count": 129,
+      "mean_brightness": 98.59,
+      "mean_blur": 43.29
+    },
+    {
+      "label": "you",
+      "count": 2244,
+      "mean_brightness": 148.81,
+      "mean_blur": 39.53
+    }
+  ],
+  "overall_mean_brightness": 149.84,
+  "overall_mean_blur": 48.24,
+  "duplicate_count": 24101,
+  "duplicate_percent": 78.84,
+  "avg_mouth_size_px": {
+    "width": 86.8,
+    "height": 58.4,
+    "area": 5343.5,
+    "source": "manifest"
+  },
+  "rejected_counts": {
+    "duplicate": 271,
+    "duplicate_in_session": 15,
+    "no_face": 5
+  }
+}

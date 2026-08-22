@@ -1,0 +1,13 @@
+Layer Name: MaxPool3D Block 1
+Input Shape: (75, 46, 140, 128)
+Output Shape: (75, 23, 70, 128)
+Number of Parameters: 0
+
+Purpose of the Layer:
+  Downsample the spatial dimensions by 2x while preserving all 75 timesteps, reducing compute for deeper layers.
+
+What changed compared to the previous layer:
+  Spatial resolution halves (46→23 rows, 140→70 cols) but the temporal dimension and 128 channels remain.
+
+Why this layer is important in Lip Reading:
+  Halving spatial size without touching time keeps enough temporal detail for alignment while cutting memory use.

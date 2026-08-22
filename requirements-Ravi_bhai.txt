@@ -1,6 +1,8 @@
 tensorflow>=2.13
 opencv-python>=4.8
 mediapipe>=0.10
+av>=12
+yt-dlp>=2025.1
 streamlit>=1.28
 streamlit-webrtc>=0.47
 jiwer>=3.0
@@ -10,6 +12,10 @@ datasets>=2.14
 matplotlib>=3.7
 gTTS>=2.5
 pyctcdecode>=0.5.0
+psutil>=5.9
 # Optional: enables word-level rescoring when models/grid_lm.arpa or .bin is supplied.
 kenlm>=0.2.0
 pathlib2; python_version<"3.4"
+# Optional: automatic transcription for `pipeline autobuild --transcribe` and
+# transcript-driven labels without a subtitle file.
+# faster-whisper>=1.0

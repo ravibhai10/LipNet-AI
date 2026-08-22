@@ -1,0 +1,23 @@
+{
+  "layer_name": "Conv3D Block 1",
+  "stage_folder": "conv3d_block_1",
+  "input_shape": [
+    75,
+    46,
+    140,
+    1
+  ],
+  "output_shape": [
+    75,
+    46,
+    140,
+    128
+  ],
+  "batch_dimension_included": false,
+  "num_parameters": 3584,
+  "purpose": "Extract low-level spatio-temporal features (lip edges, contours, subtle mouth-motion patterns) using 128 3-D convolution filters.",
+  "change_from_previous_layer": "Raw pixel values are convolved with 128 learned 3×3×3 filters + ReLU, forming 128 activation maps.",
+  "importance_in_lip_reading": "The first spatio-temporal filters are the foundation — they detect the motions and edges that all later layers build on.",
+  "source": "Real recorded sample (dataset/hello/word_20260803_222741_905665)",
+  "normalization": "z-score (mean 0, std 1) — same as app inference"
+}

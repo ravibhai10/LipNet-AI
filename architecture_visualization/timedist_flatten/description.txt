@@ -1,0 +1,13 @@
+Layer Name: TimeDistributed Flatten
+Input Shape: (75, 5, 17, 75)
+Output Shape: (75, 6375)
+Number of Parameters: 0
+
+Purpose of the Layer:
+  Flatten each timestep's spatial feature map (5×17×75) into a 6 375-dimensional visual vector per frame.
+
+What changed compared to the previous layer:
+  Spatial map (5×17×75) is flattened per timestep into a single 6 375-length vector.
+
+Why this layer is important in Lip Reading:
+  Bridges visual (CNN) and temporal (LSTM) modelling — the point where per-frame images become per-frame vectors.

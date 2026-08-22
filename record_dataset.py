@@ -9,27 +9,7 @@ from mediapipe.tasks import python
 from mediapipe.tasks.python import vision
 
 
-MODEL_URL = (
-    "https://storage.googleapis.com/mediapipe-models/"
-    "face_landmarker/face_landmarker/float16/1/face_landmarker.task"
-)
-MODEL_PATH = Path("models") / "face_landmarker.task"
-
-# Mouth landmark indices from the MediaPipe face mesh / landmarker.
-MOUTH_LANDMARKS = [
-    61, 146, 91, 181, 84, 17, 314, 405, 321, 375,
-    291, 308, 324, 318, 402, 14, 87, 178, 88, 95,
-    185, 40, 39, 37, 0, 267, 269, 270, 409, 415,
-    310, 311, 312, 13, 82, 81, 80, 191, 78, 95,
-]
-
-
-def ensure_model() -> Path:
-    MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
-    if not MODEL_PATH.exists():
-        print(f"Downloading MediaPipe face landmarker model to {MODEL_PATH}...")
-        urllib.request.urlretrieve(MODEL_URL, MODEL_PATH)
-    return MODEL_PATH
+from mediapipe_utils import ensure_model, MOUTH_LANDMARKS
 
 
 def build_landmarker() -> vision.FaceLandmarker:

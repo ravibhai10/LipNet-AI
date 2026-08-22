@@ -1,0 +1,19 @@
+{
+  "layer_name": "Softmax Output",
+  "stage_folder": "softmax_output",
+  "input_shape": [
+    75,
+    256
+  ],
+  "output_shape": [
+    75,
+    41
+  ],
+  "batch_dimension_included": false,
+  "num_parameters": 10537,
+  "purpose": "Produce a per-timestep probability distribution over the 41 output classes (40 GRID characters + CTC blank).",
+  "change_from_previous_layer": "Hidden states are mapped through a Dense layer + softmax into 41 per-character probabilities per timestep.",
+  "importance_in_lip_reading": "Produces the character probabilities that CTC collapse/blank decoding turns into the final predicted sentence.",
+  "source": "Real recorded sample (dataset/hello/word_20260803_222741_905665)",
+  "normalization": "z-score (mean 0, std 1) — same as app inference"
+}

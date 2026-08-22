@@ -1,0 +1,13 @@
+Layer Name: MaxPool3D Block 3
+Input Shape: (75, 11, 35, 75)
+Output Shape: (75, 5, 17, 75)
+Number of Parameters: 0
+
+Purpose of the Layer:
+  Final spatial downsampling before the temporal sequence model.
+
+What changed compared to the previous layer:
+  Spatial map shrinks to 5×17; each timestep now holds a compact 75-channel visual summary.
+
+Why this layer is important in Lip Reading:
+  Leaves a compact spatial summary that the flatten layer can feed efficiently into the LSTM.
